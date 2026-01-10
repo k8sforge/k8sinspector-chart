@@ -1,0 +1,9 @@
+{{- if and .Values.namespace.create .Values.global.enabled }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ include "k8sinspector.namespace" . }}
+  labels:
+    {{- include "k8sinspector.labels" . | nindent 4 }}
+{{- end }}
+
