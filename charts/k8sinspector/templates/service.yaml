@@ -1,0 +1,23 @@
+{{- if .Values.global.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "k8sinspector.fullname" . }}
+  namespace: {{ include "k8sinspector.namespace" . }}
+  labels:
+    {{- include "k8sinspector.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "k8sinspector.selectorLabels" . | nindent 4 }}
+{{- end }}
+
